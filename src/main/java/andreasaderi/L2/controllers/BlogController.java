@@ -1,10 +1,10 @@
 package andreasaderi.L2.controllers;
 
 import andreasaderi.L2.entities.Blog;
+import andreasaderi.L2.payloads.BlogPayload;
 import andreasaderi.L2.services.BlogService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -12,7 +12,7 @@ import java.util.List;
 @RequestMapping("/blogs")
 public class BlogController {
 
-    private BlogService blogService;
+    private final BlogService blogService;
 
     public BlogController(BlogService blogService) {
         this.blogService = blogService;
@@ -21,5 +21,16 @@ public class BlogController {
     @GetMapping
     public List<Blog> findAll() {
         return blogService.findAll();
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public Blog createBlog(@RequestBody BlogPayload body) {
+        return blogService.saveBlog(body);
+    }
+
+    @GetMapping("/{id}")
+    public Blog findById(@PathVariable long id) {
+        return blogService.findById(id);
     }
 }

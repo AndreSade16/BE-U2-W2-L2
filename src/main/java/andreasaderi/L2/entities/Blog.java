@@ -17,12 +17,12 @@ public class Blog {
     private String content;
     private int durationMins;
 
-    public Blog(String category, String title, String coverUrl, String content, int durationMins) {
+    public Blog(String category, String title, String content, int durationMins) {
         Random random = new Random();
         this.id = random.nextInt(0, 10000);
         this.category = category;
         this.title = title;
-        this.coverUrl = coverUrl;
+        this.coverUrl = "https://piscsum.photos/200/300";
         this.content = content;
         this.durationMins = durationMins;
     }
