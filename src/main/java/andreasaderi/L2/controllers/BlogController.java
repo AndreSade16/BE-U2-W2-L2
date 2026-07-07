@@ -33,4 +33,15 @@ public class BlogController {
     public Blog findById(@PathVariable long id) {
         return blogService.findById(id);
     }
+
+    @PutMapping("/{id}")
+    public Blog findByIdAndUpdate(@PathVariable long id, @RequestBody BlogPayload body) {
+        return blogService.findByIdAndUpdate(id, body);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteById(@PathVariable long id) {
+        blogService.deleteById(id);
+    }
 }

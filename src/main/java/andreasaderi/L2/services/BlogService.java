@@ -35,4 +35,21 @@ public class BlogService {
         return found;
     }
 
+    public Blog findByIdAndUpdate(long id, BlogPayload body) {
+        Blog found = findById(id);
+        found.setCategory(body.getCategory());
+        found.setTitle(body.getTitle());
+        found.setContent(body.getContent());
+        found.setDurationMins(body.getDurationMins());
+        return found;
+    }
+
+    public void deleteById(long id) {
+        Blog found = findById(id);
+
+        if (found != null) {
+            blogsDB.remove(found);
+        }
+    }
+
 }
